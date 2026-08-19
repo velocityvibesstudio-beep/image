@@ -3,107 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Generator Studio Pro</title>
+    <title>Nanobanana Gemini AI Studio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Ads -->
+    <!-- Ad Scripts Injection -->
     <script src="https://pl30700079.effectivecpmnetwork.com/a9/cc/af/a9ccaf62aaf97c39c94ec0a7d5d5bea6.js"></script>
     <script src="https://pl30700224.effectivecpmnetwork.com/ee/13/16/ee1316730736ec67b145a17bd10e3586.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
+<body class="bg-slate-950 text-white min-h-screen">
 
-    <!-- Top Banner -->
-    <header class="w-full bg-slate-900 border-b border-slate-800 py-3 flex justify-center">
-        <script>
-            atOptions = { 'key' : '5f28e2015ca90b6f0e298dbc57833beb', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-        </script>
+    <!-- Top Banner Ad -->
+    <div class="p-4 bg-slate-900 border-b border-slate-800 flex justify-center">
+        <script>atOptions = { 'key' : '5f28e2015ca90b6f0e298dbc57833beb', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
         <script src="https://www.highperformanceformat.com/5f28e2015ca90b6f0e298dbc57833beb/invoke.js"></script>
-    </header>
+    </div>
 
-    <div class="max-w-6xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div class="max-w-7xl mx-auto p-4 grid grid-cols-1 md:grid-cols-4 gap-6">
         
-        <!-- Left Side Ad -->
-        <aside class="hidden lg:block">
-            <script>
-                atOptions = { 'key' : 'd020f9915edaa693eb986cf24f2f9a75', 'format' : 'iframe', 'height' : 600, 'width' : 160, 'params' : {} };
-            </script>
+        <aside class="space-y-4">
+            <script>atOptions = { 'key' : 'd020f9915edaa693eb986cf24f2f9a75', 'format' : 'iframe', 'height' : 600, 'width' : 160, 'params' : {} };</script>
             <script src="https://www.highperformanceformat.com/d020f9915edaa693eb986cf24f2f9a75/invoke.js"></script>
         </aside>
 
-        <!-- Main Content -->
-        <main class="lg:col-span-2 bg-slate-900 p-6 rounded-2xl border border-slate-800">
-            <h1 class="text-2xl font-bold mb-6 text-cyan-400 text-center">AI Image Studio</h1>
+        <main class="md:col-span-2 bg-slate-900 p-6 rounded-2xl shadow-xl">
+            <h1 class="text-2xl font-bold mb-4 text-cyan-400">Gemini AI Image Studio</h1>
             
             <div class="space-y-4">
-                <!-- File Upload -->
-                <div>
-                    <label class="text-sm">1. Reference Image (For Style/Face):</label>
-                    <input type="file" id="refImage" class="w-full mt-2 bg-slate-950 p-2 rounded-lg border border-slate-700">
-                </div>
-
-                <!-- Ratio -->
-                <div>
-                    <label class="text-sm">2. Aspect Ratio:</label>
-                    <select id="ratio" class="w-full mt-2 bg-slate-950 p-3 rounded-lg border border-slate-700">
-                        <option value="1024x1024">Square (1:1)</option>
-                        <option value="1024x576">Cinematic (16:9)</option>
-                        <option value="576x1024">Portrait (9:16)</option>
-                        <option value="1024x768">Standard (4:3)</option>
-                    </select>
-                </div>
-
-                <!-- Batch Count -->
-                <div>
-                    <label class="text-sm">3. Number of Images:</label>
-                    <div class="grid grid-cols-3 gap-2 mt-2">
-                        <button onclick="setBatch(5)" class="p-2 bg-slate-800 rounded-lg hover:bg-cyan-700">5</button>
-                        <button onclick="setBatch(10)" class="p-2 bg-slate-800 rounded-lg hover:bg-cyan-700">10</button>
-                        <button onclick="setBatch(15)" class="p-2 bg-slate-800 rounded-lg hover:bg-cyan-700">15</button>
-                    </div>
-                </div>
-
-                <!-- Prompt -->
-                <textarea id="prompt" class="w-full bg-slate-950 p-4 rounded-lg border border-slate-700" placeholder="Describe your image..."></textarea>
+                <input type="file" id="refImage" accept="image/*" class="w-full bg-slate-800 p-2 rounded-lg border border-slate-700">
                 
-                <button onclick="generateBatch()" id="btnGen" class="w-full bg-cyan-600 hover:bg-cyan-500 py-4 rounded-xl font-bold">Generate Images</button>
+                <select id="ratio" class="w-full bg-slate-800 p-3 rounded-lg border border-slate-700">
+                    <option value="1:1">Square (1:1)</option>
+                    <option value="16:9">Cinematic (16:9)</option>
+                    <option value="9:16">Portrait (9:16)</option>
+                </select>
+
+                <select id="batchCount" class="w-full bg-slate-800 p-3 rounded-lg border border-slate-700">
+                    <option value="5">Generate 5 Images</option>
+                    <option value="10">Generate 10 Images</option>
+                    <option value="15">Generate 15 Images</option>
+                </select>
+
+                <textarea id="prompt" class="w-full bg-slate-800 p-4 rounded-lg" placeholder="Enter prompt..."></textarea>
+                
+                <button onclick="generateGemini()" id="genBtn" class="w-full bg-cyan-600 hover:bg-cyan-500 py-3 rounded-lg font-bold">Generate with Gemini</button>
             </div>
 
             <div id="results" class="mt-8 grid grid-cols-2 gap-4"></div>
         </main>
 
-        <!-- Right Side Ad -->
         <aside class="space-y-4">
-            <script>
-                atOptions = { 'key' : 'd89dfa73c500b943b3a90334d611c13c', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-            </script>
+            <script>atOptions = { 'key' : 'd89dfa73c500b943b3a90334d611c13c', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script>
             <script src="https://www.highperformanceformat.com/d89dfa73c500b943b3a90334d611c13c/invoke.js"></script>
         </aside>
     </div>
 
     <script>
-        let batchSize = 5;
-        function setBatch(n) { batchSize = n; alert("Batch set to " + n); }
+        const API_KEY = 'YOUR_GEMINI_API_KEY'; // මෙතනට ඔයාගේ API Key එක දාන්න!
 
-        function generateBatch() {
+        async function generateGemini() {
             const prompt = document.getElementById('prompt').value;
-            const ratio = document.getElementById('ratio').value.split('x');
+            const count = parseInt(document.getElementById('batchCount').value);
             const resDiv = document.getElementById('results');
             
-            if(!prompt) { alert("Enter prompt!"); return; }
+            if(!prompt || API_KEY === 'YOUR_GEMINI_API_KEY') { alert("API Key එක සහ Prompt එක පරීක්ෂා කරන්න!"); return; }
             
-            resDiv.innerHTML = "";
-            const width = ratio[0];
-            const height = ratio[1];
+            resDiv.innerHTML = "Generating " + count + " images...";
 
-            for(let i = 0; i < batchSize; i++) {
-                const seed = Math.floor(Math.random() * 1000000);
-                // URL construction for Pollinations API
-                const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
-                
-                const card = document.createElement('div');
-                card.className = "bg-slate-900 border border-slate-700 p-2 rounded-lg";
-                card.innerHTML = `<img src="${url}" class="w-full rounded-lg mb-2">
-                                  <a href="${url}" download class="text-xs text-cyan-400">Download</a>`;
-                resDiv.appendChild(card);
+            // Batch Loop
+            for(let i = 0; i < count; i++) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-001:predict?key=${API_KEY}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            instances: [{ prompt: prompt + " (Aspect Ratio: " + document.getElementById('ratio').value + ")" }]
+                        })
+                    });
+
+                    const data = await response.json();
+                    if(data.predictions) {
+                        const img = document.createElement('img');
+                        img.src = `data:image/png;base64,${data.predictions[0].bytesBase64Encoded}`;
+                        img.className = "rounded-lg w-full";
+                        resDiv.appendChild(img);
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
             }
         }
     </script>
