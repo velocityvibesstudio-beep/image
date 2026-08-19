@@ -2,65 +2,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Generator (No API Key Required)</title>
+    <title>AI Studio Pro - Ultimate</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-900 text-white min-h-screen p-4">
-
-    <div class="max-w-2xl mx-auto bg-gray-800 p-6 rounded-xl shadow-2xl">
-        <h1 class="text-xl font-bold mb-4 text-cyan-400">AI Image Generator (Free)</h1>
-
-        <!-- Input Area -->
-        <div class="space-y-4">
-            <!-- File Upload -->
-            <div>
-                <label class="text-xs text-gray-400">Upload Reference (Optional):</label>
-                <input type="file" id="refImage" class="w-full bg-gray-700 p-2 rounded mt-1">
-            </div>
-
-            <!-- Prompt -->
-            <textarea id="prompt" class="w-full bg-gray-700 p-3 rounded h-24" placeholder="Describe your image..."></textarea>
-
-            <!-- Settings -->
-            <div class="grid grid-cols-2 gap-4">
-                <select id="ratio" class="bg-gray-700 p-2 rounded">
-                    <option value="1024x1024">Square (1:1)</option>
-                    <option value="1920x1080">Cinematic (16:9)</option>
-                    <option value="1080x1920">Portrait (9:16)</option>
-                </select>
-                <input type="number" id="count" value="4" min="1" max="10" class="bg-gray-700 p-2 rounded" placeholder="Count">
-            </div>
-
-            <button onclick="generate()" class="w-full bg-cyan-600 hover:bg-cyan-500 py-3 rounded font-bold">Generate Images</button>
+<body class="bg-gray-950 text-white p-6">
+    <div class="max-w-3xl mx-auto bg-gray-900 p-8 rounded-2xl border border-gray-700">
+        <h1 class="text-2xl font-bold text-cyan-400 mb-6">AI Image Generator</h1>
+        
+        <!-- Prompt -->
+        <textarea id="prompt" class="w-full bg-gray-800 p-4 rounded-lg mb-4" placeholder="Enter your prompt here..."></textarea>
+        
+        <!-- Settings -->
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <select id="ratio" class="bg-gray-800 p-2 rounded">
+                <option value="1:1">Square (1:1)</option>
+                <option value="16:9">Cinematic (16:9)</option>
+            </select>
+            <input type="number" id="count" value="4" class="bg-gray-800 p-2 rounded" placeholder="Count">
         </div>
 
-        <!-- Result Area -->
-        <div id="results" class="mt-6 grid grid-cols-2 gap-2"></div>
+        <button onclick="generateImages()" class="w-full bg-cyan-600 py-3 rounded-lg font-bold">Generate Images</button>
+        
+        <div id="results" class="mt-8 grid grid-cols-2 gap-4"></div>
     </div>
 
     <script>
-        function generate() {
+        function generateImages() {
             const prompt = document.getElementById('prompt').value;
             const count = document.getElementById('count').value;
-            const ratio = document.getElementById('ratio').value.split('x');
             const resDiv = document.getElementById('results');
             
-            if(!prompt) { alert("Prompt එකක් ඇතුළත් කරන්න!"); return; }
+            resDiv.innerHTML = "";
             
-            resDiv.innerHTML = "Generating...";
-            resDiv.innerHTML = ""; // Clear old
-
             for(let i = 0; i < count; i++) {
-                const seed = Math.floor(Math.random() * 1000000);
-                // URL construction (API Key නැතුව වැඩ කරන ක්‍රමය)
-                const imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${ratio[0]}&height=${ratio[1]}&seed=${seed}&nologo=true`;
+                // Pollinations API භාවිතා කරන්නේ Key ඕනේ නැති නිසා
+                const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&seed=${Math.random() * 1000}`;
                 
                 const imgCard = document.createElement('div');
-                imgCard.innerHTML = `
-                    <img src="${imgUrl}" class="rounded shadow-lg w-full">
-                    <a href="${imgUrl}" download class="text-[10px] text-cyan-400 block mt-1">Download</a>
-                `;
+                imgCard.innerHTML = `<img src="${url}" class="rounded-lg w-full border border-gray-700"><a href="${url}" download class="text-xs text-cyan-400 mt-2 block">Download</a>`;
                 resDiv.appendChild(imgCard);
             }
         }
