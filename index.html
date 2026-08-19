@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Studio Pro - Face & Ratio</title>
+    <title>AI Generator Studio Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Ads Scripts -->
+    <!-- Ads -->
     <script src="https://pl30700079.effectivecpmnetwork.com/a9/cc/af/a9ccaf62aaf97c39c94ec0a7d5d5bea6.js"></script>
     <script src="https://pl30700224.effectivecpmnetwork.com/ee/13/16/ee1316730736ec67b145a17bd10e3586.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+<body class="bg-slate-950 text-slate-100 min-h-screen">
 
-    <!-- Top Leaderboard Banner -->
+    <!-- Top Banner -->
     <header class="w-full bg-slate-900 border-b border-slate-800 py-3 flex justify-center">
         <script>
             atOptions = { 'key' : '5f28e2015ca90b6f0e298dbc57833beb', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
@@ -20,58 +19,58 @@
         <script src="https://www.highperformanceformat.com/5f28e2015ca90b6f0e298dbc57833beb/invoke.js"></script>
     </header>
 
-    <div class="max-w-6xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 mt-4">
+    <div class="max-w-6xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-6">
         
-        <!-- Left Ads -->
-        <aside class="hidden lg:block space-y-4">
+        <!-- Left Side Ad -->
+        <aside class="hidden lg:block">
             <script>
                 atOptions = { 'key' : 'd020f9915edaa693eb986cf24f2f9a75', 'format' : 'iframe', 'height' : 600, 'width' : 160, 'params' : {} };
             </script>
             <script src="https://www.highperformanceformat.com/d020f9915edaa693eb986cf24f2f9a75/invoke.js"></script>
         </aside>
 
-        <!-- Main Panel -->
-        <main class="lg:col-span-2 bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-2xl">
-            <h1 class="text-2xl font-bold text-center text-cyan-400 mb-6">AI Pro Generator</h1>
-
+        <!-- Main Content -->
+        <main class="lg:col-span-2 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+            <h1 class="text-2xl font-bold mb-6 text-cyan-400 text-center">AI Image Studio</h1>
+            
             <div class="space-y-4">
-                <!-- Face Upload Area -->
+                <!-- File Upload -->
                 <div>
-                    <label class="block text-sm font-semibold mb-2 text-slate-300">Upload Reference Face</label>
-                    <input type="file" id="faceInput" accept="image/*" class="w-full text-sm text-slate-400 p-2 bg-slate-950 rounded-xl border border-slate-800">
-                    <p class="text-[10px] text-slate-500 mt-1">* Backend integration required for Face Swap.</p>
+                    <label class="text-sm">1. Reference Image (For Style/Face):</label>
+                    <input type="file" id="refImage" class="w-full mt-2 bg-slate-950 p-2 rounded-lg border border-slate-700">
                 </div>
 
-                <!-- Aspect Ratio -->
+                <!-- Ratio -->
                 <div>
-                    <label class="block text-sm font-semibold mb-2 text-slate-300">Aspect Ratio</label>
-                    <select id="ratioInput" class="w-full bg-slate-950 p-3 rounded-xl border border-slate-800 text-sm">
-                        <option value="1:1">Square (1:1)</option>
-                        <option value="16:9">Cinematic (16:9)</option>
-                        <option value="9:16">Portrait (9:16)</option>
-                        <option value="4:3">Standard (4:3)</option>
-                        <option value="3:2">Photo (3:2)</option>
+                    <label class="text-sm">2. Aspect Ratio:</label>
+                    <select id="ratio" class="w-full mt-2 bg-slate-950 p-3 rounded-lg border border-slate-700">
+                        <option value="1024x1024">Square (1:1)</option>
+                        <option value="1024x576">Cinematic (16:9)</option>
+                        <option value="576x1024">Portrait (9:16)</option>
+                        <option value="1024x768">Standard (4:3)</option>
                     </select>
                 </div>
 
+                <!-- Batch Count -->
+                <div>
+                    <label class="text-sm">3. Number of Images:</label>
+                    <div class="grid grid-cols-3 gap-2 mt-2">
+                        <button onclick="setBatch(5)" class="p-2 bg-slate-800 rounded-lg hover:bg-cyan-700">5</button>
+                        <button onclick="setBatch(10)" class="p-2 bg-slate-800 rounded-lg hover:bg-cyan-700">10</button>
+                        <button onclick="setBatch(15)" class="p-2 bg-slate-800 rounded-lg hover:bg-cyan-700">15</button>
+                    </div>
+                </div>
+
                 <!-- Prompt -->
-                <textarea id="promptInput" rows="3" placeholder="Enter prompt..." class="w-full bg-slate-950 p-4 rounded-xl border border-slate-800 text-sm focus:outline-none"></textarea>
-
-                <button onclick="generate()" id="btnGen" class="w-full bg-cyan-600 hover:bg-cyan-500 py-3 rounded-xl font-bold">Generate Images</button>
-            </div>
-
-            <!-- Inline Ad -->
-            <div class="mt-6 flex justify-center">
-                <script>
-                    atOptions = { 'key' : 'e824d8c198651b4548d0ee48fdfeb56f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
-                </script>
-                <script src="https://www.highperformanceformat.com/e824d8c198651b4548d0ee48fdfeb56f/invoke.js"></script>
+                <textarea id="prompt" class="w-full bg-slate-950 p-4 rounded-lg border border-slate-700" placeholder="Describe your image..."></textarea>
+                
+                <button onclick="generateBatch()" id="btnGen" class="w-full bg-cyan-600 hover:bg-cyan-500 py-4 rounded-xl font-bold">Generate Images</button>
             </div>
 
             <div id="results" class="mt-8 grid grid-cols-2 gap-4"></div>
         </main>
 
-        <!-- Right Ads -->
+        <!-- Right Side Ad -->
         <aside class="space-y-4">
             <script>
                 atOptions = { 'key' : 'd89dfa73c500b943b3a90334d611c13c', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
@@ -81,31 +80,31 @@
     </div>
 
     <script>
-        function generate() {
-            const prompt = document.getElementById('promptInput').value;
-            const ratio = document.getElementById('ratioInput').value;
+        let batchSize = 5;
+        function setBatch(n) { batchSize = n; alert("Batch set to " + n); }
+
+        function generateBatch() {
+            const prompt = document.getElementById('prompt').value;
+            const ratio = document.getElementById('ratio').value.split('x');
             const resDiv = document.getElementById('results');
             
-            if(!prompt) { alert('Prompt එකක් දෙන්න!'); return; }
+            if(!prompt) { alert("Enter prompt!"); return; }
             
-            // Aspect Ratio Calculations
-            let width = 1024, height = 1024;
-            if (ratio === '16:9') { width = 1024; height = 576; }
-            else if (ratio === '9:16') { width = 576; height = 1024; }
-            else if (ratio === '4:3') { width = 1024; height = 768; }
-            else if (ratio === '3:2') { width = 1024; height = 682; }
+            resDiv.innerHTML = "";
+            const width = ratio[0];
+            const height = ratio[1];
 
-            resDiv.innerHTML = 'Generating...';
-            
-            const seed = Math.floor(Math.random() * 1000000);
-            const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
-            
-            resDiv.innerHTML = `
-                <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
-                    <img src="${url}" class="w-full rounded-lg">
-                    <a href="${url}" target="_blank" class="text-xs text-cyan-400 block mt-2 text-center">Download</a>
-                </div>
-            `;
+            for(let i = 0; i < batchSize; i++) {
+                const seed = Math.floor(Math.random() * 1000000);
+                // URL construction for Pollinations API
+                const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
+                
+                const card = document.createElement('div');
+                card.className = "bg-slate-900 border border-slate-700 p-2 rounded-lg";
+                card.innerHTML = `<img src="${url}" class="w-full rounded-lg mb-2">
+                                  <a href="${url}" download class="text-xs text-cyan-400">Download</a>`;
+                resDiv.appendChild(card);
+            }
         }
     </script>
 </body>
